@@ -1,0 +1,56 @@
+# Python & uv
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments (uv creates '.venv' by default)
+.venv/
+venv/
+env/
+
+# uv lock & cache (lock-файл — НЕ игнорируется!)
+uv.lock  # ← НЕ добавляй в ignore! Он коммитится (аналог poetry.lock)
+# Кэш uv — игнорируем:
+~/.cache/uv/          # Linux/macOS
+~/Library/Caches/uv/  # macOS
+%LOCALAPPDATA%\uv\cache\  # Windows — но .gitignore не обрабатывает %, так что:
+/AppData/Local/uv/cache/  # ← не сработает напрямую, лучше глобально или через .git\info\exclude
+
+# Environment & secrets
+.env
+.env.local
+config/local.py
+secrets/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Logs & temp
+logs/
+*.log
+temp/
+tmp/
+
+# Docker (локальные override и данные)
+docker-compose.override.yml
+docker-compose.local.yml
+data/
+mongodata/
+
+# Tests
+tests/__pycache__/
+tests/**/__pycache__/
+.coverage
+htmlcov/
+
+# Build/dist
+dist/
+build/
+*.egg-info/
